@@ -9,8 +9,6 @@ namespace TaskTracker
             // Create an instance of the TaskService
             var service = new TaskService();
 
-            Console.WriteLine("Welcome to the Task Tracker!");
-
             if (args.Length == 0)
             {
                 Console.WriteLine("Use: task-cli [command] '[arguments]'");
@@ -28,7 +26,7 @@ namespace TaskTracker
                     {
                         // Get description and add task to json file
                         description = args[1];
-                        service.add_task(description);
+                        service.AddTask(description);
                     }
                     else
                     {
@@ -42,15 +40,15 @@ namespace TaskTracker
                     if (args.Length == 1)
                     {
                         // List all tasks
-                        var tasks = service.get_tasks();
-                        print_tasks(tasks);
+                        var tasks = service.GetTasks();
+                        PrintTasks(tasks);
                     }
                     else if(args.Length == 2)
                     {
                         // Get status and list tasks by status
                         string status = args[1];
-                        var tasks = service.get_tasks(status);
-                        print_tasks(tasks);
+                        var tasks = service.GetTasks(status);
+                        PrintTasks(tasks);
                     }
                     else
                     {
@@ -67,8 +65,8 @@ namespace TaskTracker
                         if (int.TryParse(args[1], out int id))
                         {
                             // Update the task with the new description
-                            string new_description = args[2];
-                            service.update_task(id, new_description);
+                            string newDescription = args[2];
+                            service.UpdateTask(id, newDescription);
                         }
                         else
                         {
@@ -89,7 +87,7 @@ namespace TaskTracker
                         if (int.TryParse(args[1], out int id))
                         {
                             // Delete the task
-                            service.delete_task(id);
+                            service.DeleteTask(id);
                         }
                         else
                         {
@@ -110,7 +108,7 @@ namespace TaskTracker
                         if (int.TryParse(args[1], out int id))
                         {
                             // Mark the task as in-progress
-                            service.mark_in_progress_task(id);
+                            service.MarkInProgressTask(id);
                         }
                         else
                         {
@@ -132,7 +130,7 @@ namespace TaskTracker
                         if (int.TryParse(args[1], out int id))
                         {
                             // Mark the task as done
-                            service.mark_done_task(id);
+                            service.MarkDoneTask(id);
                         }
                         else
                         {
@@ -162,15 +160,21 @@ namespace TaskTracker
                 default:
                     Console.WriteLine("Unknown command.");
                     break;
+            }
+        }
 
-                // Show tasks 
-                static void print_tasks(List<TaskItem> tasks)
-                {
-                    foreach (var t in tasks)
-                    {
-                        Console.WriteLine($"ID: {t.id}, Description: {t.description}, Status: {t.status}, Created At: {t.created_at}, Updated At: {t.updated_at}");
-                    }
-                }
+        // Show tasks 
+        static void PrintTasks(List<TaskItem> tasks)
+        {
+            if (tasks.Count == 0)
+            {
+                Console.WriteLine("No tasks found.");
+                return;
+            }
+
+            foreach (var t in tasks)
+            {
+                Console.WriteLine($"ID: {t.Id}, Description: {t.Description}, Status: {t.Status}, Created At: {t.CreatedAt}, Updated At: {t.UpdatedAt}");
             }
         }
     }

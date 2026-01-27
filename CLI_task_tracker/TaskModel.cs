@@ -3,10 +3,10 @@ namespace TaskTrackerModel{
 //Properties for Task
     public class TaskItem
     {
-        public int id { get; set; }
-        public string description { get; set; }
-        public string status { get; set; }
-        public DateTime created_at { get; set; }
-        public DateTime updated_at { get; set; }
+        public int Id { get; set; }
+        public string Description { get; set; }
+        public string Status { get; set; }
+        public DateTime CreatedAt { get; set; }
+        public DateTime UpdatedAt { get; set; }
     }
 }

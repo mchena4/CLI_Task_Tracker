@@ -7,59 +7,59 @@ namespace TaskTrackerServices
     public class TaskService
     {   
         // List with only tasks objects
-        private List<TaskItem> tasks;
+        private List<TaskItem> _tasks;
         
         // Constructor
         public TaskService()
         {
             // Load tasks from the tasks.json file
-            tasks = JsonHandler.load_tasks_from_file();
+            _tasks = JsonHandler.LoadTasksFromFile();
         }
 
         // Command 'add'
-        public void add_task(string description)
+        public void AddTask(string description)
         {
             // Create a new task object
-            TaskItem new_task = new TaskItem();
-            new_task.description = description;
-            new_task.created_at = DateTime.Now;
-            new_task.updated_at = DateTime.Now;
-            new_task.status = "to-do";
-            new_task.id = tasks.Count + 1;
+            TaskItem newTask = new TaskItem();
+            newTask.Description = description;
+            newTask.CreatedAt = DateTime.Now;
+            newTask.UpdatedAt = DateTime.Now;
+            newTask.Status = "to-do";
+            newTask.Id = _tasks.Count + 1;
             
             // Add and save task to the tasks.json file
-            tasks.Add(new_task);
-            JsonHandler.save_tasks_to_file(tasks);
+            _tasks.Add(newTask);
+            JsonHandler.SaveTasksToFile(_tasks);
 
-            Console.WriteLine($"Task added successfully! (ID: {new_task.id})");
+            Console.WriteLine($"Task added successfully! (ID: {newTask.Id})");
         }
 
         // Command 'list'
-        public List<TaskItem> get_tasks(string status = "all")
+        public List<TaskItem> GetTasks(string status = "all")
         {
             // Return all tasks
             if (status == "all")
             {
-                return tasks;
+                return _tasks;
             }
             else
             // Return tasks by status
             {
-                return tasks.FindAll(t => t.status == status);
+                return _tasks.FindAll(t => t.Status == status);
             }
         }
 
         // Command 'update'
-        public void update_task(int id, string new_description)
+        public void UpdateTask(int id, string newDescription)
         {
             // Get task by id
-            var task = tasks.Find(t => t.id == id);
+            var task = _tasks.Find(t => t.Id == id);
             // Check if task exists and save changes
             if (task != null)
             {
-                task.description = new_description;
-                task.updated_at = DateTime.Now;
-                JsonHandler.save_tasks_to_file(tasks);
+                task.Description = newDescription;
+                task.UpdatedAt = DateTime.Now;
+                JsonHandler.SaveTasksToFile(_tasks);
                 Console.WriteLine($"Task (ID: {id}) updated successfully!");
             }
             else
@@ -69,15 +69,15 @@ namespace TaskTrackerServices
         }
 
         // Command 'delete'
-        public void delete_task(int id)
+        public void DeleteTask(int id)
         {
             // Get task by id
-            var task = tasks.Find(t => t.id == id);
+            var task = _tasks.Find(t => t.Id == id);
             // Check if task exists and delete from json file
             if (task != null)
             {
-                tasks.Remove(task);
-                JsonHandler.save_tasks_to_file(tasks);
+                _tasks.Remove(task);
+                JsonHandler.SaveTasksToFile(_tasks);
                 Console.WriteLine($"Task (ID: {id}) deleted successfully!");
             }
             else
@@ -86,28 +86,28 @@ namespace TaskTrackerServices
             }
         }
 
-        public void mark_in_progress_task(int id)
+        public void MarkInProgressTask(int id)
         {
             // Get task by id
-            var task = tasks.Find(t => t.id == id);
+            var task = _tasks.Find(t => t.Id == id);
             // Check if task exists and update status
             if (task != null)
             {
-                task.status = "in-progress";
-                JsonHandler.save_tasks_to_file(tasks);
+                task.Status = "in-progress";
+                JsonHandler.SaveTasksToFile(_tasks);
                 Console.WriteLine($"Task (ID: {id}) marked as in-progress!");
             }
         }
 
-        public void mark_done_task(int id)
+        public void MarkDoneTask(int id)
         {
             // Get task by id
-            var task = tasks.Find(t => t.id == id);
+            var task = _tasks.Find(t => t.Id == id);
             // Check if task exists and update status
             if (task != null)
             {
-                task.status = "done";
-                JsonHandler.save_tasks_to_file(tasks);
+                task.Status = "done";
+                JsonHandler.SaveTasksToFile(_tasks);
                 Console.WriteLine($"Task (ID: {id}) marked as done!");
             }
         }
